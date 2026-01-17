@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Demo - SDK Integration</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        button {
+            background: #1890ff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #40a9ff;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Storefront Demo</h1>
+        <p>Click the button below to pay with our integrated gateway.</p>
+        <button id="pay-button">Pay ₹500.00</button>
+    </div>
+
+    <!-- The SDK is served by the checkout service -->
+    <script src="http://localhost:3001/checkout.js"></script>
+    <script>
+        document.getElementById('pay-button').addEventListener('click', function () {
+            const checkout = new PaymentGateway({
+                key: 'key_test_abc123',
+                orderId: 'ord_' + Math.random().toString(36).substr(2, 9),
+                onSuccess: function (response) {
+                    alert('Payment successful! ID: ' + response.paymentId);
+                    console.log('Success:', response);
+                },
+                onFailure: function (error) {
+                    alert('Payment failed: ' + error.error);
+                    console.error('Failure:', error);
+                },
+                onClose: function () {
+                    console.log('Modal closed');
+                }
+            });
+
+            checkout.open();
+        });
+    </script>
+</body>
+
+</html>
