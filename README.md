@@ -60,6 +60,6 @@ The API documentation is available inside the Merchant Dashboard under the **API
 
 ## 👤 Project Owner
 
-**GitHub Repository**: [https://github.com/basasindhu04/async-payment-gateway](https://github.com/basasindhu04/async-payment-gateway)
+**GitHub Repository**: [https://github.com/Susmitha-coder-hub/async-payment-gateway](https://github.com/Susmitha-coder-hub/async-payment-gateway)
 
 Maintained and developed as a full-stack payment gateway project demonstrating real-world system design, secure payment processing, and microservices-based architecture.
